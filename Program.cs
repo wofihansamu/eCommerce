@@ -73,6 +73,10 @@
                 case 3:
                     Checkout.Process();
                     break;
+                case 4:
+                    Transaction.Riwayattransaksi();
+                    break;
+
                 case 5:
                     Products.menuProduct();
                     break;

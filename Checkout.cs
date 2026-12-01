@@ -86,15 +86,18 @@ class Checkout
 
         if (pilih == 1)
         {
-            int trxId = GetNextTrxId();
-            Console.WriteLine ("Pembayaran dilanjutkan");
-            for (int i = 0; i < Cart.cartCount; i++)
+            try
             {
-                int productIndex = Products.getIndexProductByID(Cart.productId[i]);
-                double totalPrice = Products.price[productIndex] * Cart.productQty[i];
-                double diskonPerProduk = 0;
-                diskonPerProduk = totalPrice / totalBelanja * diskon; // totalBelanja adalah total awal
-                Transaction.addTransaction
+                int trxId = GetNextTrxId();
+                Console.WriteLine ("Pembayaran dilanjutkan");
+
+                for (int i = 0; i < Cart.cartCount; i++)
+                {
+                    int productIndex = Products.getIndexProductByID(Cart.productId[i]);
+                    double totalPrice = Products.price[productIndex] * Cart.productQty[i];
+                    double diskonPerProduk = 0;
+                    diskonPerProduk = totalPrice / totalBelanja * diskon; // totalBelanja adalah total awal
+                    Transaction.addTransaction
                     (
                         trxId,                             // trxId
                         Users.sessionUserId,               // trxuserId
@@ -105,13 +108,19 @@ class Checkout
                         Products.price[productIndex],      // trxRetail 
                         totalPrice                         // trxTotal
                     );
-            }
+                }
+            
             Cart.cartCount = 0;
             Console.WriteLine($"ID Transaksi : TRX{trxId:D3}");
             Console.WriteLine("Checkout berhasil dilakukan!");
             Console.ReadLine();
+            }
+        catch (Exception ex)
+            {
+                Console.WriteLine($"Terjadi kesalahan: {ex.Message}");
+                Console.ReadLine();
+            }
         }
-        
         else if (pilih == 2)
         {
             Console.WriteLine("Pesanan dibatalkan.");

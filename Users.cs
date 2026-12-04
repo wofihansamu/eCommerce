@@ -1,3 +1,4 @@
+using static System.Runtime.InteropServices.JavaScript.JSType;
 class Users {
     // GOkd
     const int MAX_USER_COUNT = 100;
@@ -74,12 +75,16 @@ class Users {
         sessionRole = "";
         int foundIndex = Constant.KOSONG;
         int loginFail = 0;
+        string [,] loginAttempts = new string[MAX_LOGIN_FAIL, 2];
         while (sessionRole == "")
         {
             Console.Clear();
             Console.WriteLine("=== Login ===");
             string userName = getReadLine("Masukkan User Name : ");
             string password = getReadLine("Masukkan Password : ");
+
+            loginAttempts[loginFail, 0] = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss");
+            loginAttempts[loginFail, 1] = userName;
             foundIndex = getIndexUserByName(userName);
 
             if (foundIndex >= 0 && userPassword[foundIndex] == password)
@@ -94,6 +99,13 @@ class Users {
             }
             if (loginFail >= MAX_LOGIN_FAIL)
             {
+                Console.Clear();
+                Console.WriteLine("Anda telah gagal login sebanyak 3 kali!");
+                for (int i = 0; i < MAX_LOGIN_FAIL; i++)
+                {
+                    Console.WriteLine($"Percobaan {i + 1} - {loginAttempts[i, 0]}, User Name: {loginAttempts[i, 1]}");
+                }
+                Console.ReadLine();
                 Program.MenuAwal();
             }
         }

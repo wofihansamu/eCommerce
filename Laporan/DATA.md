@@ -12,14 +12,14 @@ Penyimpanan data user (array paralel dengan kapasitas `MAX_USER_COUNT = 100`).
 | 2 | `userName` | `string[]` | Nama / username user. |
 | 3 | `userPassword` | `string[]` | Password user (plain text). |
 | 4 | `role` | `string[]` | Peran user (`admin` atau `customer`). |
-| 5 | `userCount` | `int` | Jumlah user yang tersimpan saat ini. |
+| 7 | `sessionRole` | `string` | Role user yang sedang login. |
+| 8 | `sessionUserId` | `int` | ID user yang sedang login (default `Constant.KOSONG`). |
 
-**Tambahan (session):**
+**Konstanta tambahan:**
 
 | Nama Kolom | Tipe Data | Keterangan |
 |-----------|-----------|------------|
-| `sessionRole` | `string` | Role user yang sedang login. |
-| `sessionUserId` | `int` | ID user yang sedang login (default `Constant.KOSONG`). |
+| `MAX_LOGIN_FAIL` | `const int` | Batas maksimal percobaan login gagal (`3`). |
 
 ## 2. Entity `Products`
 
@@ -86,7 +86,15 @@ Data lokal bertipe **jagged array** (array dalam array) yang dibuat saat laporan
 | 1 | `trxIdUser` | `int[][]` | Tiap user punya sub-array berisi ID transaksi miliknya; panjang sub-array = jumlah transaksi user tersebut. |
 | 2 | `trxTotalUser` | `double[][]` | Tiap user punya sub-array berisi total belanja per transaksinya. |
 
-## 7. Class `Program` & Lainnya
+## 7. Data Sementara (Local) di `Users.Login`
+
+Data lokal bertipe **array dua dimensi** (`string[,]`) yang dibuat saat proses login untuk mencatat setiap percobaan login gagal. Data ini tidak dipersistensikan ke file.
+
+| No | Nama Kolom | Tipe Data | Keterangan |
+|----|-----------|-----------|------------|
+| 1 | `loginAttempts` | `string[MAX_LOGIN_FAIL, 2]` | Mencatat maksimal 3 percobaan login: kolom 0 = waktu percobaan (format `dd/MM/yyyy HH:mm:ss`), kolom 1 = username yang dicoba. Ditampilkan kembali sebagai rekap jika user gagal login sebanyak 3 kali. |
+
+## 8. Class `Program` & Lainnya
 
 | Class | Nama Kolom | Tipe Data | Keterangan |
 |-------|-----------|-----------|------------|
@@ -96,12 +104,14 @@ Data lokal bertipe **jagged array** (array dalam array) yang dibuat saat laporan
 
 | Entity / Class | Jumlah Kolom Data |
 |----------------|-------------------|
-| `Users` | 7 (5 array + 2 session) |
+| `Users` | 8 (4 array + 1 count + 2 session + 1 konstanta lokal) |
 | `Products` | 7 |
 | `Cart` | 4 |
 | `Transaction` | 10 |
 | `Constant` | 7 (konstanta) |
 | `Program` | 1 |
+| Local di `Report.ShowUserReport` | 2 (jagged array) |
+| Local di `Users.Login` | 1 (array dua dimensi) |
 
 > Catatan:
 > - Setiap entity (`Users`, `Products`, `Cart`, `Transaction`) menyimpan data dengan pola **array paralel**, di mana index yang sama pada setiap array merepresentasikan satu record/baris data.

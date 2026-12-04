@@ -12,7 +12,7 @@ Dokumentasi seluruh fungsi (method) yang ada di dalam program, diurutkan per cla
 | 6 | `Users` | `IsEmptyOrNull` | `static` | Memeriksa apakah input berupa string kosong atau null. |
 | 7 | `Users` | `getIndexUserByName` | `public static` | Mencari index user berdasarkan nama; mengembalikan `Constant.KOSONG` (-1) jika tidak ditemukan. |
 | 8 | `Users` | `getReadLine` | `static` | Membaca input dari pengguna dengan validasi tidak boleh kosong, disertai opsi membersihkan layar. |
-| 9 | `Users` | `Login` | `public static` | Memproses login dengan memvalidasi username dan password (maksimal 3x gagal), lalu menyimpan role & ID user ke session dan mengarahkan ke menu utama. |
+| 9 | `Users` | `Login` | `public static` | Memproses login dengan memvalidasi username dan password (maksimal 3x gagal, tiap percobaan dicatat dalam array dua dimensi `loginAttempts`), lalu menyimpan role & ID user ke session dan mengarahkan ke menu utama. Jika gagal 3x, menampilkan rekap semua percobaan (waktu & username) sebelum kembali ke menu awal. |
 | 10 | `Users` | `Register` | `public static` | Memproses registrasi user baru (username unik, password, dan pilihan role admin/customer). |
 | 11 | `Products` | `seedData` | `public static` | Mengisi 25 data produk awal (via `_addProd`) untuk kebutuhan demo aplikasi. |
 | 12 | `Products` | `getIndexProductByID` | `public static` | Mencari index produk berdasarkan ID; mengembalikan `Constant.KOSONG` (-1) jika tidak ditemukan. |
@@ -56,7 +56,7 @@ Dokumentasi seluruh fungsi (method) yang ada di dalam program, diurutkan per cla
 |-------|---------------|
 | `Program` | 3 |
 | `Users` | 7 |
-| `Products` | 8 |
+| `Products` | 9 |
 | `Catalog` | 4 |
 | `Cart` | 5 |
 | `Checkout` | 2 |
@@ -65,7 +65,7 @@ Dokumentasi seluruh fungsi (method) yang ada di dalam program, diurutkan per cla
 | `DataFile` | 6 |
 | `Constant` | 0 (hanya konstanta) |
 
-**Total: 46 fungsi**
+**Total: 47 fungsi**
 
 > Catatan:
 > - Class `Constant` hanya berisi konstanta (mis. `KOSONG`, path file, direktori data), bukan fungsi.

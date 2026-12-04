@@ -8,7 +8,7 @@ Dokumen ini memetakan kontribusi setiap anggota kelompok berdasarkan **username 
 |----|--------------|------------------------------|
 | 1 | `wofihansamu` | `Program`, `Users`, `Products`, `Cart`, `DataFile`, `Constant` |
 | 2 | `cardenesya` | `Catalog`, `Checkout`, `Products` (sebagian), `Program` (sebagian) |
-| 3 | `zico285akbar-stack` | `Report` |
+| 3 | `zico285akbar-stack` | `Report`, `Program` (sebagian) |
 | 4 | `matthewkartawijaya95-source` | `Transaction` |
 | 5 | `wofi-uph` | (aktivitas merge PR, tanpa perubahan class utama) |
 
@@ -16,12 +16,12 @@ Dokumen ini memetakan kontribusi setiap anggota kelompok berdasarkan **username 
 
 | Class | Kontributor (Username Git) | Keterangan |
 |-------|----------------------------|------------|
-| `Program` | `wofihansamu`, `cardenesya` | `wofihansamu` sebagai pembuat awal & pengembang utama; `cardenesya` turut merevisi (integrasi checkout/catalog). |
+| `Program` | `wofihansamu`, `cardenesya`, `zico285akbar-stack` | `wofihansamu` sebagai pembuat awal & pengembang utama; `cardenesya` dan `zico285akbar-stack` turut merevisi (integrasi checkout/catalog, integrasi menu laporan). |
 | `Users` | `wofihansamu` | Seluruh pengembangan class `Users` (login, register, session, seed data). |
 | `Products` | `wofihansamu`, `cardenesya` | `wofihansamu` sebagai pengembang utama; `cardenesya` turut menambahkan fitur produk. |
 | `Catalog` | `cardenesya`, `wofihansamu` | `cardenesya` sebagai pengembang utama (katalog, pencarian, sorting); `wofihansamu` turut merevisi. |
 | `Cart` | `wofihansamu` | Seluruh pengembangan class `Cart` (add, list, edit qty, hapus). |
-| `Checkout` | `cardenesya`, `wofihansamu` | `cardenesya` sebagai pengembang utama (voucher, struk, trxId); `wofihansamu` turut merevisi. |
+| `Checkout` | `cardenesya` | `cardenesya` sebagai pengembang utama (voucher, struk, trxId, try/catch pada proses checkout). |
 | `Transaction` | `matthewkartawijaya95-source`, `wofihansamu` | `matthewkartawijaya95-source` sebagai pembuat awal class `Transaction` (riwayat transaksi); `wofihansamu` turut merevisi. |
 | `Report` | `zico285akbar-stack`, `wofihansamu` | `zico285akbar-stack` sebagai kontributor utama class `Report` (report user & barang, riwayat & untung/rugi); `wofihansamu` melakukan rollback pada tahap awal. |
 | `DataFile` | `wofihansamu` | Seluruh pengembangan class `DataFile` (load/save data ke file). |
@@ -31,9 +31,9 @@ Dokumen ini memetakan kontribusi setiap anggota kelompok berdasarkan **username 
 
 | Username Git | Class/File Dikerjakan | Jumlah Class |
 |--------------|-----------------------|--------------|
-| `wofihansamu` | `Program`, `Users`, `Products`, `Catalog`, `Cart`, `Checkout`, `Report`, `DataFile`, `Constant` | 9 |
+| `wofihansamu` | `Program`, `Users`, `Products`, `Catalog`, `Cart`, `Report`, `Transaction`, `DataFile`, `Constant` | 9 |
 | `cardenesya` | `Catalog`, `Checkout`, `Products`, `Program` | 4 |
-| `zico285akbar-stack` | `Report` | 1 |
+| `zico285akbar-stack` | `Report`, `Program` | 2 |
 | `matthewkartawijaya95-source` | `Transaction` | 1 |
 | `wofi-uph` | — | 0 |
 

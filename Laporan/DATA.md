@@ -77,7 +77,16 @@ Konstanta global (bukan data entity, tetapi nilai tetap yang dipakai program).
 | 6 | `FILE_CART` | `const string` | Path file data keranjang (`./data/cart.txt`). |
 | 7 | `DIR_DATA` | `const string` | Direktori data (`./data`). |
 
-## 6. Class `Program` & Lainnya
+## 6. Data Sementara (Local) di `Report.ShowUserReport`
+
+Data lokal bertipe **jagged array** (array dalam array) yang dibuat saat laporan per user ditampilkan. Data ini tidak dipersistensikan ke file.
+
+| No | Nama Kolom | Tipe Data | Keterangan |
+|----|-----------|-----------|------------|
+| 1 | `trxIdUser` | `int[][]` | Tiap user punya sub-array berisi ID transaksi miliknya; panjang sub-array = jumlah transaksi user tersebut. |
+| 2 | `trxTotalUser` | `double[][]` | Tiap user punya sub-array berisi total belanja per transaksinya. |
+
+## 7. Class `Program` & Lainnya
 
 | Class | Nama Kolom | Tipe Data | Keterangan |
 |-------|-----------|-----------|------------|

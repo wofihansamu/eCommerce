@@ -6,10 +6,11 @@ Dokumen ini memetakan kontribusi setiap anggota kelompok berdasarkan **username 
 
 | No | Username Git | Class / File yang Dikerjakan |
 |----|--------------|------------------------------|
-| 1 | `wofihansamu` | `Program`, `Users`, `Products`, `Cart`, `Transaction`, `DataFile`, `Constant` |
+| 1 | `wofihansamu` | `Program`, `Users`, `Products`, `Cart`, `DataFile`, `Constant` |
 | 2 | `cardenesya` | `Catalog`, `Checkout`, `Products` (sebagian), `Program` (sebagian) |
 | 3 | `zico285akbar-stack` | `Report` |
-| 4 | `wofi-uph` | (aktivitas merge PR, tanpa perubahan class utama) |
+| 4 | `matthewkartawijaya95-source` | `Transaction` |
+| 5 | `wofi-uph` | (aktivitas merge PR, tanpa perubahan class utama) |
 
 ## Rincian Kontribusi per Class
 
@@ -21,8 +22,8 @@ Dokumen ini memetakan kontribusi setiap anggota kelompok berdasarkan **username 
 | `Catalog` | `cardenesya`, `wofihansamu` | `cardenesya` sebagai pengembang utama (katalog, pencarian, sorting); `wofihansamu` turut merevisi. |
 | `Cart` | `wofihansamu` | Seluruh pengembangan class `Cart` (add, list, edit qty, hapus). |
 | `Checkout` | `cardenesya`, `wofihansamu` | `cardenesya` sebagai pengembang utama (voucher, struk, trxId); `wofihansamu` turut merevisi. |
-| `Transaction` | `wofihansamu` | Seluruh pengembangan class `Transaction` (pencatatan transaksi). |
-| `Report` | `zico285akbar-stack`, `wofihansamu` | `zico285akbar-stack` sebagai kontributor utama class `Report`; `wofihansamu` melakukan rollback. |
+| `Transaction` | `matthewkartawijaya95-source`, `wofihansamu` | `matthewkartawijaya95-source` sebagai pembuat awal class `Transaction` (riwayat transaksi); `wofihansamu` turut merevisi. |
+| `Report` | `zico285akbar-stack`, `wofihansamu` | `zico285akbar-stack` sebagai kontributor utama class `Report` (report user & barang, riwayat & untung/rugi); `wofihansamu` melakukan rollback pada tahap awal. |
 | `DataFile` | `wofihansamu` | Seluruh pengembangan class `DataFile` (load/save data ke file). |
 | `Constant` | `wofihansamu` | Seluruh pengembangan class `Constant` (konstanta & path file). |
 
@@ -30,9 +31,10 @@ Dokumen ini memetakan kontribusi setiap anggota kelompok berdasarkan **username 
 
 | Username Git | Class/File Dikerjakan | Jumlah Class |
 |--------------|-----------------------|--------------|
-| `wofihansamu` | `Program`, `Users`, `Products`, `Catalog`, `Cart`, `Checkout`, `Transaction`, `Report`, `DataFile`, `Constant` | 10 |
+| `wofihansamu` | `Program`, `Users`, `Products`, `Catalog`, `Cart`, `Checkout`, `Report`, `DataFile`, `Constant` | 9 |
 | `cardenesya` | `Catalog`, `Checkout`, `Products`, `Program` | 4 |
 | `zico285akbar-stack` | `Report` | 1 |
+| `matthewkartawijaya95-source` | `Transaction` | 1 |
 | `wofi-uph` | — | 0 |
 
 > Catatan:
